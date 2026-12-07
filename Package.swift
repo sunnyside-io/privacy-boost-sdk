@@ -30,8 +30,8 @@ let package = Package(
         ),
         .binaryTarget(
             name: "PrivacyBoostFFI",
-            url: "https://github.com/sunnyside-io/privacy-boost-sdk/releases/download/v1.3.3/PrivacyBoostFFI.xcframework.zip",
-            checksum: "f150e62082d28126e2a36b2d594873ddc204e4b004bbf5f8b38ca21584ba9f2b"
+            url: "https://github.com/sunnyside-io/privacy-boost-sdk/releases/download/v1.3.4/PrivacyBoostFFI.xcframework.zip",
+            checksum: "98f00f7f8182e3537de7fed80a67abda8ec8397d3ae0ec9b6350f4e29e46a4fe"
         ),
     ]
 )

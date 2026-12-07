@@ -21,6 +21,18 @@ release.
 Before 0.2.19 the npm packages were published as `@testinprod-io/privacy-boost`
 and `@testinprod-io/privacy-boost-react`.
 
+## [1.3.4] - 2026-12-07
+
+**Platforms:** TypeScript, React, React Native, iOS, Android, CLI
+
+### Security
+
+- Updated `curve25519-dalek` to 5.1.0 and `x25519-dalek` to 3.0.0 to address
+  [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620.html).
+- Updated `serde_json` to 1.0.157 to address
+  [RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649.html) and
+  [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650.html).
+
 ## [1.3.3] - 2026-11-18
 
 **Platforms:** TypeScript, React, React Native, iOS, Android, CLI
