@@ -21,6 +21,56 @@ release.
 Before 0.2.19 the npm packages were published as `@testinprod-io/privacy-boost`
 and `@testinprod-io/privacy-boost-react`.
 
+## [1.3.5] - 2026-12-09
+
+**Platforms:** TypeScript, React, React Native, iOS, Android, CLI
+
+### Breaking changes
+
+- **CLI:** `balance` and `balances` with `--output json` no longer report
+  `wallet_balance` (it was always `"0"`; read it from your RPC provider), and
+  take `decimals` from the token registry instead of always reporting `18`.
+  Entries gain `token_id`. `token_address`, `symbol`, and `decimals` are
+  omitted when the registry doesn't return the token or the lookup fails or
+  takes over 3 seconds; a failed lookup prints a warning on stderr. In the
+  Rust API, `TokenBalance.wallet_balance` is removed and `token_address` and
+  `decimals` are `Option`.
+- **TypeScript:** In `local` mode, `sdk.wasm.getBalance()` and
+  `sdk.wasm.getAllBalances()` leave `walletBalance` undefined instead of
+  `"0"`. `sdk.vault` balances are unchanged.
+- **TypeScript, React:** history rows are now one `transactions` entry per token and direction of their epoch transaction, so `transactions` can be longer than `data` and two entries can share a `txHash`. Key list items with the new `transactionKey(tx)` instead of `tx.txHash`. `getByHash` returns the entry of your own request, else the outgoing one.
+
+### Added
+
+- **All platforms:** `TransactionNote.txType` (`tx_type` in the CLI's JSON) names the type of the slot a history note came from. One epoch transaction can mix an unshield with a transfer you received, so it can differ from the row's type. Absent on change notes and on older servers.
+
+### Changed
+
+- Secret-bearer gift funding (`fundSecretBearer`, `giftFundSecretBearer`) now
+  throws without funding when the server's `/info` reports
+  `giftPublicExit: false`. A secret gift is claimed only through the pool's
+  public exit, so it would be unclaimable there.
+  - **TypeScript, React:** check the new `giftPublicExit` field of
+    `getServerInfo()` before offering it. That call keeps the value from its
+    first read; the funding call checks the current one, before reaching the
+    vault, so the refusal doesn't depend on which vault host a browser has
+    cached.
+  - **iOS, Android, React Native:** there is no server-info call, so handle
+    the funding error.
+
+### Fixed
+
+- **CLI:** `balances` reports each token's contract address and symbol instead
+  of `token_<id>`; text output shows `token_<id>` only for a token ID the
+  registry doesn't return, and JSON omits `token_address` for it.
+- **TypeScript:** Approval plans work in Node.js. Every `build*ApprovalPlan`
+  call, `submitPrebuiltEarnApprovalPlan`, `submitPrebuiltSwapApprovalPlan` and
+  `reconcilePendingApprovals` used to fail there with "No window object". These
+  calls are serialized within one process only, and on a Node.js without Web
+  Locks within one thread only, so run an approval-only account's plans from
+  one process (one thread on those versions).
+- **TypeScript, React:** `fetchHistory()` no longer drops a transfer you received in the same epoch transaction as your own send, or a second token settled by the same transaction. A filtered fetch no longer overwrites a stored row of another token or direction of the same transaction.
+
 ## [1.3.4] - 2026-12-07
 
 **Platforms:** TypeScript, React, React Native, iOS, Android, CLI

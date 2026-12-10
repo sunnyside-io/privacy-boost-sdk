@@ -13634,10 +13634,11 @@ public struct TransactionNote {
     public var counterparty: String?
     public var counterpartyType: String?
     public var counterpartyAddress: String?
+    public var txType: String?
 
     /// Default memberwise initializers are never public by default, so we
     /// declare one manually.
-    public init(value: String, direction: String, isChange: Bool, tokenId: UInt64?, transferIndex: UInt32?, outputIndex: UInt32?, leafIndex: UInt64?, nullifier: String?, counterparty: String?, counterpartyType: String?, counterpartyAddress: String? = nil) {
+    public init(value: String, direction: String, isChange: Bool, tokenId: UInt64?, transferIndex: UInt32?, outputIndex: UInt32?, leafIndex: UInt64?, nullifier: String?, counterparty: String?, counterpartyType: String?, counterpartyAddress: String? = nil, txType: String? = nil) {
         self.value = value
         self.direction = direction
         self.isChange = isChange
@@ -13649,6 +13650,7 @@ public struct TransactionNote {
         self.counterparty = counterparty
         self.counterpartyType = counterpartyType
         self.counterpartyAddress = counterpartyAddress
+        self.txType = txType
     }
 }
 
@@ -13687,6 +13689,9 @@ extension TransactionNote: Equatable, Hashable {
         if lhs.counterpartyAddress != rhs.counterpartyAddress {
             return false
         }
+        if lhs.txType != rhs.txType {
+            return false
+        }
         return true
     }
 
@@ -13702,6 +13707,7 @@ extension TransactionNote: Equatable, Hashable {
         hasher.combine(counterparty)
         hasher.combine(counterpartyType)
         hasher.combine(counterpartyAddress)
+        hasher.combine(txType)
     }
 }
 
@@ -13722,7 +13728,8 @@ public struct FfiConverterTypeTransactionNote: FfiConverterRustBuffer {
                 nullifier: FfiConverterOptionString.read(from: &buf),
                 counterparty: FfiConverterOptionString.read(from: &buf),
                 counterpartyType: FfiConverterOptionString.read(from: &buf),
-                counterpartyAddress: FfiConverterOptionString.read(from: &buf)
+                counterpartyAddress: FfiConverterOptionString.read(from: &buf),
+                txType: FfiConverterOptionString.read(from: &buf)
             )
     }
 
@@ -13738,6 +13745,7 @@ public struct FfiConverterTypeTransactionNote: FfiConverterRustBuffer {
         FfiConverterOptionString.write(value.counterparty, into: &buf)
         FfiConverterOptionString.write(value.counterpartyType, into: &buf)
         FfiConverterOptionString.write(value.counterpartyAddress, into: &buf)
+        FfiConverterOptionString.write(value.txType, into: &buf)
     }
 }
 
