@@ -21,6 +21,24 @@ release.
 Before 0.2.19 the npm packages were published as `@testinprod-io/privacy-boost`
 and `@testinprod-io/privacy-boost-react`.
 
+## [1.3.6] - 2026-12-14
+
+**Platforms:** TypeScript, React, CLI
+
+### Breaking changes
+
+- **CLI:** A new account's first sign-in no longer prints its recovery phrase.
+  Pass `--show-recovery-phrase` (or set `PRIVACY_BOOST_SHOW_RECOVERY_PHRASE`)
+  on that command to print it to stderr.
+
+### Added
+
+- **TypeScript, React:** `auth.signIn(adapter, { recoveryPhrase: { skip: true } })`
+  creates a new account under the iframe key vault without showing its
+  recovery phrase. The result reports `backupPending` until
+  `auth.revealRecoveryPhrase()` comes back `confirmed`. The vault URL moves to
+  `/v22/`.
+
 ## [1.3.5] - 2026-12-09
 
 **Platforms:** TypeScript, React, React Native, iOS, Android, CLI
