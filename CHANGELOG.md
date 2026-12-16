@@ -21,6 +21,42 @@ release.
 Before 0.2.19 the npm packages were published as `@testinprod-io/privacy-boost`
 and `@testinprod-io/privacy-boost-react`.
 
+## [1.3.7] - 2026-12-16
+
+**Platforms:** TypeScript, React, CLI
+
+### Added
+
+- **TypeScript:** `clientId` and `clientSecret` in `PrivacyBoostConfig` sign in
+  to an app with only `api_secret` auth enabled, from Node.js, with no
+  `tokenProvider`. Set both or neither; a half pair, iframe key-vault mode or
+  `approvalOnly` fails initialization with `INVALID_CONFIG`, and a
+  `tokenProvider` or `getExternalToken` at sign-in is refused with
+  `INVALID_PARAMETER`, including through `sdk.wasm`. The secret travels over
+  TLS only on `/auth/login` and `/auth/registration/recovery-session`; while
+  credentials are set, HTTP redirects are refused so a request body is never
+  resent to another origin, and `forChain()` clients send the same
+  credentials to their server. Keep `clientSecret` out of browser bundles.
+- **All platforms:** `authenticate()` with client credentials or a
+  `tokenProvider` reports `isNewUser` and `chainRegistrations` from the
+  wallet login instead of `false` and an empty map.
+
+### Fixed
+
+- **All platforms:** Signing in again with `keySource: rawSeed` where no local
+  vault is kept (a Node.js process, a new device) no longer fails with
+  `VAULT_ALREADY_EXISTS`; it opens the account's server vault without
+  rewriting it, and after a restart with a persisted vault it unlocks that
+  vault instead of failing to read keys. A raw seed that doesn't match the
+  account registered for the wallet, or the account in its vault, is refused
+  with `INVALID_INPUT`, as is a raw seed or recovery phrase for another
+  account passed to `signIn()` or `authenticate()` while this wallet's keys
+  are resident, whether or not the session's token has expired.
+- **TypeScript, React:** `sdk.gifts` calls reject with a `PrivacyBoostError`
+  in local key-vault mode too, with `code`, `retryable` and `outcomeUnknown`
+  set, instead of a plain `Error`. A bad `refundByRecord` index is now
+  `INVALID_INPUT`.
+
 ## [1.3.6] - 2026-12-14
 
 **Platforms:** TypeScript, React, CLI
