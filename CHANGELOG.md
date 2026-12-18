@@ -21,6 +21,22 @@ release.
 Before 0.2.19 the npm packages were published as `@testinprod-io/privacy-boost`
 and `@testinprod-io/privacy-boost-react`.
 
+## [1.3.8] - 2026-12-18
+
+**Platforms:** TypeScript, React, CLI
+
+### Breaking changes
+
+- `adminKey` is removed from the audit calls: the `sdk.audit.queryTransactions()`
+  and `sdk.audit.queryBalances()` options, the first argument of
+  `auditQueryTransactions()` and `auditQueryBalances()` on React Native, iOS and
+  Android, and the CLI's `--admin-key` flag and `PRIVACY_BOOST_ADMIN_KEY`
+  variable. Remove it from your calls.
+- The audit calls' EIP-712 `AuditQuery` signature now covers a single-use nonce
+  and an expiry about four minutes ahead, which the SDK generates on each call.
+  These calls need a server that accepts the new signature, and earlier SDK
+  versions can't run audit queries against one.
+
 ## [1.3.7] - 2026-12-16
 
 **Platforms:** TypeScript, React, CLI
